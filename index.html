@@ -158,7 +158,7 @@ body.view .mine{display:inline-flex}
 .savec{position:absolute;left:16px;top:16px;display:none;font-size:15px;min-height:40px;padding:8px 16px;background:#fff;z-index:6}body.view .savec{display:inline-flex}.saveov{position:fixed;inset:0;background:#000a;z-index:50;display:grid;place-items:center;padding:16px}.savebox{background:#fff;border-radius:22px;padding:20px;max-width:min(760px,100%);max-height:100%;overflow:auto;display:grid;gap:12px;text-align:center}.savebox h2{margin:0;font-size:20px}.savebox img{width:100%;height:auto;border-radius:12px;-webkit-touch-callout:default;user-select:auto}.saverow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .gcov{position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:18px;perspective:1400px}
 .gcov[hidden]{display:none}.gcstage{display:grid;gap:18px;justify-items:center;width:min(520px,100%)}
-.gcflip{position:relative;width:100%;aspect-ratio:1.586;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1);cursor:pointer}
+.gcflip{position:relative;width:100%;aspect-ratio:1.586;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.25,.5,1);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .gcflip.back{transform:rotateY(180deg)}
 .gcside{position:absolute;inset:0;border-radius:5.5% / 8.7%;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 24px 60px #0007}
 .gcside img{width:100%;height:100%;display:block}
@@ -199,9 +199,9 @@ body.view .mine{display:inline-flex}
  <div class="toast" id="toast"></div>
  <div class="statsov" id="statsOv" hidden><div class="in"><div class="sthead"><h2>sendmycard.xyz stats</h2><button class="btn ghost" type="button" id="stClose">Close</button></div><p class="note" id="stMsg"></p>
   <div class="sttiles" id="stTiles"></div><div class="stcard"><div id="stChart"></div><div class="stlegend" id="stLegend"></div></div><div class="stcard"><table class="sttable" id="stTable"></table></div></div></div>
- <div class="gcov" id="gcOv" hidden><div class="gcstage"><p class="gcnote" id="gcNote">Tap the gift card to flip it over</p>
+ <div class="gcov" id="gcOv" hidden><div class="gcstage"><p class="gcnote" id="gcNote">Swipe the gift card to flip it over</p>
   <div class="gcflip" id="gcFlip"><div class="gcside"><img id="gcFront" alt="Your gift card"></div><div class="gcside gcbk" id="gcBack"></div></div>
-  <div class="gcbtns"><button class="btn" type="button" id="gcTurn">Flip it over</button><button class="btn" type="button" id="gcLink">Copy card link</button><button class="btn" type="button" id="gcClose">Close</button></div></div></div>
+  </div></div>
 
  <nav class="rail left" aria-label="Design">
   <button type="button" data-p="tpl" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Templates</button>
@@ -1348,7 +1348,7 @@ function renderEdit(){
    cInput('Name on the card',()=>it.tl??'Gift Card',v=>it.tl=v,24),
    cColor('Color',()=>it.c||'#1d1d1f',v=>it.c=v),cColor('Second color',()=>it.c2||'#48484a',v=>it.c2=v),cColor('Words',()=>it.ink||'#ffffff',v=>it.ink=v),
    cChips('Pattern',[['none','None'],['shine','Shine'],['dots','Dots'],['stripes','Stripes'],['confetti','Confetti'],['hearts','Hearts'],['stars','Stars'],['snow','Snow'],['waves','Waves']],()=>it.pt||'none',v=>it.pt=v),
-   cToggle('Ribbon & bow',()=>it.bow,v=>it.bow=v?1:0),cRange('Size',200,900,5,()=>it.sz||460,v=>it.sz=v),
+   cRange('Size',200,900,5,()=>it.sz||460,v=>it.sz=v),
    cBtns([['Add stickers',()=>showPop('stk',true)],['Code & link',()=>showPop('gift',true)]]));
  }else if(it.k==='s'){
   b.append(cBtns([['Swap sticker',()=>{swapMode=true;showPop('stk',true)}]]),cRange('Size',30,900,5,()=>it.sz||200,v=>it.sz=v),
@@ -1403,7 +1403,7 @@ const ALLMSG=new Set([...Object.values(DEFMSG),...TPL.map(t=>t.msg)]);
 function msgItem(c){for(const f of[2,3]){const m=c.p[f]&&c.p[f].L.find(x=>x.m);if(m)return m}return null}
 function applyTpl(i){touch(true);const og0=findGC(),og=og0&&{...og0.it};const t=TPL[i],old=msgItem(card),keep=old&&!ALLMSG.has(old.tx)?old.tx:null;
  card.fmt=t.fmt;card.ar=t.ar;if(!card.nm&&t.to){card.to=t.to;card.fr=t.fr||'Sam'}card.p=t.make();if(keep){const nm=msgItem(card);if(nm)nm.tx=keep}
- select(null);openTarget=0;open=0;backView=0;buildMeshes();syncGC();if(og){const r=findGC();if(r){for(const k of['st','c','c2','pt','ink','tl','bow'])r.it[k]=og[k];scheduleAll()}}save();if(small())showPop(null);toast(t.n+' — tap anything to change it')}
+ select(null);openTarget=0;open=0;backView=0;buildMeshes();syncGC();if(og){const r=findGC();if(r){for(const k of['st','c','c2','pt','ink','tl'])r.it[k]=og[k];scheduleAll()}}save();if(small())showPop(null);toast(t.n+' — tap anything to change it')}
 
 /* --- add items --- */
 function addItem(o){const f=visibleFace(),A=card.p[f].L;if(card.p.reduce((n,p)=>n+p.L.length,0)>=140){toast('That’s 140 things — the most one card can hold');return null}
@@ -1674,9 +1674,9 @@ function drawGC(g,it){
  else if(pt==='waves'){g.lineWidth=w*.008;for(let y=y0+w*.05;y<y0+h+w*.05;y+=w*.06){g.beginPath();for(let x=x0;x<=x0+w;x+=w*.02)g.lineTo(x,y+Math.sin((x-x0)/w*12)*w*.015);g.stroke()}}
  g.globalAlpha=1;
  if(pt==='shine'||pt==='none'){const s=g.createLinearGradient(x0,y0,x0+w,y0+h);s.addColorStop(.25,'#ffffff00');s.addColorStop(.45,'#ffffff30');s.addColorStop(.55,'#ffffff00');g.fillStyle=s;g.fillRect(x0,y0,w,h)}
- if(it.bow){g.fillStyle='#d8434b';g.fillRect(x0+w*.24,y0,w*.07,h);g.fillRect(x0,y0+h*.3,w,w*.07*.9)}
+
  g.restore();
- if(it.bow){const bx=x0+w*.275,by=y0+h*.3+w*.03;g.fillStyle='#b3262e';for(const d of[-1,1]){g.beginPath();g.ellipse(bx+d*w*.06,by-w*.03,w*.065,w*.035,d*.5,0,7);g.fill()}g.fillStyle='#d8434b';g.beginPath();g.arc(bx,by,w*.025,0,7);g.fill()}
+
  // chip
  const ch=g.createLinearGradient(0,0,w*.1,0);ch.addColorStop(0,'#e9c96b');ch.addColorStop(1,'#b8913a');g.fillStyle=ch;rr(g,x0+w*.07,y0+h*.4,w*.11,w*.08,w*.015);g.fill();
  g.fillStyle=ink;g.textBaseline='alphabetic';g.textAlign='left';
@@ -1685,10 +1685,16 @@ function drawGC(g,it){
  g.font='600 '+w*.034+'px Inter,system-ui,sans-serif';if('letterSpacing' in g)g.letterSpacing=(w*.006)+'px';g.fillText('GIFT CARD',x0+w*.07,y0+h*.88);if('letterSpacing' in g)g.letterSpacing='0px';
  const amt=card.g&&card.g.amt>0?'$'+Number(card.g.amt).toLocaleString():'';if(amt){g.textAlign='right';g.font='700 '+w*.12+'px Inter,system-ui,sans-serif';g.fillText(amt,x0+w*.93,y0+h*.9)}
  if(viewMode){g.textAlign='right';g.font='600 '+w*.034+'px Inter,system-ui,sans-serif';const tt='TAP ME ✦';const tw=g.measureText(tt).width;g.fillStyle='#ffffffe6';rr(g,x0+w*.93-tw-w*.04,y0+h*.1,tw+w*.04,w*.06,w*.03);g.fill();g.fillStyle='#1d1d1f';g.fillText(tt,x0+w*.91,y0+h*.1+w*.042)}
- g.textAlign='left';return[w/2,h/2]}
+ // metal clip holding it onto the card
+ if(!window.gcNoClip){const cw=w*.16,cx=x0+w*.5,top=y0-h*.1,bot=y0+h*.2,gm=g.createLinearGradient(cx-cw/2,0,cx+cw/2,0);gm.addColorStop(0,'#8e8e93');gm.addColorStop(.35,'#f2f2f7');gm.addColorStop(.6,'#c7c7cc');gm.addColorStop(1,'#7c7c80');
+  g.save();g.shadowColor='#00000055';g.shadowBlur=w*.02;g.shadowOffsetY=w*.008;g.fillStyle=gm;rr(g,cx-cw/2,top,cw,bot-top,cw*.18);g.fill();g.restore();
+  g.fillStyle='#00000026';g.fillRect(cx-cw/2,y0-h*.005,cw,h*.012);
+  g.strokeStyle='#d1d1d6';g.lineWidth=w*.012;g.lineCap='round';g.beginPath();g.moveTo(cx-cw*.32,top+h*.02);g.quadraticCurveTo(cx,top-h*.16,cx+cw*.32,top+h*.02);g.stroke();
+  g.strokeStyle='#8e8e93';g.lineWidth=w*.004;g.beginPath();g.moveTo(cx-cw*.32,top+h*.02);g.quadraticCurveTo(cx,top-h*.16,cx+cw*.32,top+h*.02);g.stroke()}
+ g.textAlign='left';return[w/2,h/2+h*.12]}
 function findGC(){for(const f of faceList()){const it=card.p[f]&&card.p[f].L.find(x=>x.k==='gc');if(it)return{it,f}}return null}
 function syncGC(){const got=findGC();
- if(card.g&&!got){const f=isPost()?3:2,s=GCST[0],sz=Math.round(Math.min(440,W*.46));card.p[f].L.push({k:'gc',st:s[0],c:s[2],c2:s[3],pt:s[4],ink:s[5],tl:gcStore,bow:1,sz,x:Math.round(W/2),y:Math.round(H-sz/1.586/2-H*.04),r:-4});composeQ.add(f)}
+ if(card.g&&!got){const f=isPost()?3:2,s=GCST[0],sz=Math.round(Math.min(440,W*.46));card.p[f].L.push({k:'gc',st:s[0],c:s[2],c2:s[3],pt:s[4],ink:s[5],tl:gcStore,sz,x:Math.round(W/2),y:Math.round(H-sz/1.586/2-H*.04),r:-4});composeQ.add(f)}
  else if(!card.g&&got){const A=card.p[got.f].L;A.splice(A.indexOf(got.it),1);if(sel===got.it)select(null);composeQ.add(got.f)}
  else if(got)composeQ.add(got.f)}
 function gcEnsure(){if(!card.g){card.g={amt:Math.max(0,+$('amt').value||0),via:'link',rh:'',link:$('glink').value.trim(),code:$('gcode').value.trim(),pin:$('gpin').value.trim(),paid:1}}syncGC();const r=findGC();if(r)focusFace(r.f);scheduleAll();save();return r}
@@ -1698,7 +1704,7 @@ $('gcStores').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)r
 function tapGC(ev){if(!card.g)return false;const h=hit(ev);if(!h)return false;const it=itemAt(h);if(it&&it.k==='gc'){openGC(it,h.f);return true}return false}
 function openGC(it,f){const w=it.sz||460,h=w/1.586,s=Math.max(2,1000/w),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const g=c.getContext('2d');
  g.scale(s,s);g.translate(w/2,h/2);rr(g,-w/2,-h/2,w,h,w*.055);g.clip();g.rotate(-(it.r||0)*Math.PI/180);g.translate(-it.x,-it.y);const A=card.p[f].L;
- const vm=viewMode;viewMode=false;try{for(const x of A.slice(A.indexOf(it)))drawItem(g,x)}finally{viewMode=vm}
+ const vm=viewMode;viewMode=false;window.gcNoClip=1;try{for(const x of A.slice(A.indexOf(it)))drawItem(g,x)}finally{viewMode=vm;window.gcNoClip=0;composeQ.add(f)}
  $('gcFront').src=c.toDataURL('image/png');
  const b=$('gcBack'),gd=card.g||{},ink=it.ink||'#fff';b.textContent='';b.style.background=`linear-gradient(135deg,${it.c||'#1d1d1f'},${it.c2||'#48484a'})`;b.style.color=ink;
  const mk=(t,cls,tx)=>{const e=document.createElement(t);if(cls)e.className=cls;if(tx!=null)e.textContent=tx;return e};
@@ -1709,11 +1715,17 @@ function openGC(it,f){const w=it.sz||460,h=w/1.586,s=Math.max(2,1000/w),c=docume
  if(/^https:\/\//i.test(gd.link||'')){const a=mk('a','go','Open your gift card');a.href=gd.link;a.target='_blank';a.rel='noopener';a.onclick=e=>e.stopPropagation();bd.append(a)}
  if(!gd.code&&!gd.link)bd.append(mk('div','lb',(card.fr||'They')+' will send you the code soon.'));
  bd.append(mk('div','ft','From '+(card.fr||'someone special')+' · this card’s link never expires — come back any time'));
- $('gcFlip').classList.remove('back');$('gcNote').textContent='Tap the gift card to flip it over';$('gcOv').hidden=false;sndPop&&sndPop()}
-{const fl=()=>{const on=$('gcFlip').classList.toggle('back');$('gcNote').textContent=on?'Here’s how to use it':'Tap the gift card to flip it over';try{sndRibbon()}catch(e){}};
- $('gcFlip').onclick=fl;$('gcTurn').onclick=fl;$('gcClose').onclick=()=>{$('gcOv').hidden=true};
- $('gcOv').addEventListener('click',e=>{if(e.target.id==='gcOv')$('gcOv').hidden=true});
- $('gcLink').onclick=()=>{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied — save it anywhere')).catch(()=>toast('Bookmark this page to keep it'))}}
+ window.gcReset&&gcReset();$('gcNote').textContent='Swipe the gift card to flip it over';$('gcOv').hidden=false;sndPop&&sndPop()}
+{let ang=0,drag=null;const F=$('gcFlip'),setA=(a,anim)=>{F.style.transition=anim?'':'none';F.style.transform='rotateY('+a+'deg)'};
+ const back=()=>Math.round(((ang%360)+360)%360)===180;
+ window.gcReset=()=>{ang=0;setA(0,false)};
+ F.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;drag={x:e.clientX,a:ang,id:e.pointerId,mv:0}});
+ F.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;drag.mv=Math.max(drag.mv,Math.abs(dx));if(drag.mv>6){try{F.setPointerCapture(drag.id)}catch(_){}setA(drag.a+dx*.6,false)}});
+ const end=e=>{if(!drag)return;const dx=e.clientX-drag.x,d=drag;drag=null;
+  if(d.mv<=6)ang=d.a+180;else{const t=d.a+dx*.6;ang=Math.abs(dx)>40?d.a+(dx>0?180:-180):Math.round(t/180)*180}
+  setA(ang,true);$('gcNote').textContent=back()?'Swipe to flip it back · tap outside to close':'Swipe the gift card to flip it over';if(ang!==d.a)try{sndRibbon()}catch(_){}};
+ F.addEventListener('pointerup',end);F.addEventListener('pointercancel',end);
+ $('gcOv').addEventListener('click',e=>{if(!e.target.closest('#gcFlip'))$('gcOv').hidden=true})}
 
 /* ================= visit + card stats ================= */
 const STAT={db:null,ready:null,sent:new Set(),made:false};
