@@ -156,6 +156,32 @@ body.view .mine{display:inline-flex}
 #topics{display:none!important}
 .fxpals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.fxpal{height:34px;border-radius:12px;border:2px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px #0000001a}.fxpal[aria-pressed=true]{border-color:var(--ink)}.fxrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fxcur{display:flex;gap:6px}.fxdot{width:26px;height:26px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px #0000002a;cursor:pointer}.fxadd{position:relative;font-size:14px;font-weight:600;color:#0071e3;cursor:pointer}.fxadd input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .savec{position:absolute;left:16px;top:16px;display:none;font-size:15px;min-height:40px;padding:8px 16px;background:#fff;z-index:6}body.view .savec{display:inline-flex}.saveov{position:fixed;inset:0;background:#000a;z-index:50;display:grid;place-items:center;padding:16px}.savebox{background:#fff;border-radius:22px;padding:20px;max-width:min(760px,100%);max-height:100%;overflow:auto;display:grid;gap:12px;text-align:center}.savebox h2{margin:0;font-size:20px}.savebox img{width:100%;height:auto;border-radius:12px;-webkit-touch-callout:default;user-select:auto}.saverow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.gcov{position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:18px;perspective:1400px}
+.gcov[hidden]{display:none}.gcstage{display:grid;gap:18px;justify-items:center;width:min(520px,100%)}
+.gcflip{position:relative;width:100%;aspect-ratio:1.586;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1);cursor:pointer}
+.gcflip.back{transform:rotateY(180deg)}
+.gcside{position:absolute;inset:0;border-radius:5.5% / 8.7%;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 24px 60px #0007}
+.gcside img{width:100%;height:100%;display:block}
+.gcbk{transform:rotateY(180deg);display:flex;flex-direction:column}
+.gcbk .mag{height:15%;min-height:22px;background:#111;margin-top:6%;flex:none}
+.gcbk .bd{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1.4vw,9px);padding:0 6%;min-height:0}
+.gcbk .lb{font-size:clamp(11px,2.6vw,13px);font-weight:600;opacity:.9;letter-spacing:.05em;text-transform:uppercase}
+.gcbk .cd{display:flex;gap:8px;align-items:center;background:#fff;color:#111;border-radius:10px;padding:6px 6px 6px 12px;font:600 clamp(14px,3.8vw,20px)/1.2 ui-monospace,Menlo,monospace;letter-spacing:.04em;word-break:break-all;user-select:all;-webkit-user-select:all}
+.gcbk .cd span{flex:1}.gcbk .cd button{font:500 13px system-ui;border:0;border-radius:8px;padding:7px 10px;background:#0071e3;color:#fff;cursor:pointer}
+.gcbk a.go{display:block;text-align:center;background:#fff;color:#0071e3;border-radius:999px;padding:9px;font-weight:600;text-decoration:none;font-size:clamp(14px,3.6vw,16px)}
+.gcbk .ft{font-size:clamp(10px,2.4vw,12px);opacity:.8}
+.gcbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.gcbtns .btn{background:#fff;color:#1d1d1f}
+.gcov .gcnote{color:#fffc;font-size:14px;margin:0;text-align:center}
+
+.statsov{position:fixed;inset:0;z-index:60;background:#f5f5f7;overflow:auto;padding:28px max(4vw,16px)}.statsov[hidden]{display:none}
+.statsov .in{max-width:860px;margin:0 auto;display:grid;gap:18px}.statsov h2{margin:0;font-size:28px;letter-spacing:-.02em}
+.sthead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sttiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.sttile{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 2px 12px #0000000d}
+.stk{font-size:13px;color:#6e6e73;font-weight:500}.stv{font-size:38px;font-weight:600;letter-spacing:-.03em;margin:2px 0}.sts{font-size:13px;color:#6e6e73}
+.stcard{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 12px #0000000d}.stcard svg{width:100%;height:auto;display:block}
+.stlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:8px}.stlg::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.sttable{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.sttable th,.sttable td{text-align:right;padding:7px 8px;border-bottom:1px solid #f0f0f2}.sttable th:first-child,.sttable td:first-child{text-align:left}.sttable th{color:#6e6e73;font-weight:500}
+
 </style>
 </head>
 <body>
@@ -171,6 +197,11 @@ body.view .mine{display:inline-flex}
  <button class="btn ghost savec" type="button" id="saveCard">Save card</button>
  <div class="saveov" id="saveOv" hidden><div class="savebox"><h2>Save your card</h2><img id="saveImg" alt="Your card, front and inside"><p class="note" id="saveHint">On iPhone or Android: press and hold the picture, then tap “Save to Photos”.</p><div class="saverow"><button class="btn" type="button" id="saveDl" hidden>Download</button><button class="btn ghost" type="button" id="saveX">Done</button></div></div></div>
  <div class="toast" id="toast"></div>
+ <div class="statsov" id="statsOv" hidden><div class="in"><div class="sthead"><h2>sendmycard.xyz stats</h2><button class="btn ghost" type="button" id="stClose">Close</button></div><p class="note" id="stMsg"></p>
+  <div class="sttiles" id="stTiles"></div><div class="stcard"><div id="stChart"></div><div class="stlegend" id="stLegend"></div></div><div class="stcard"><table class="sttable" id="stTable"></table></div></div></div>
+ <div class="gcov" id="gcOv" hidden><div class="gcstage"><p class="gcnote" id="gcNote">Tap the gift card to flip it over</p>
+  <div class="gcflip" id="gcFlip"><div class="gcside"><img id="gcFront" alt="Your gift card"></div><div class="gcside gcbk" id="gcBack"></div></div>
+  <div class="gcbtns"><button class="btn" type="button" id="gcTurn">Flip it over</button><button class="btn" type="button" id="gcLink">Copy card link</button><button class="btn" type="button" id="gcClose">Close</button></div></div></div>
 
  <nav class="rail left" aria-label="Design">
   <button type="button" data-p="tpl" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Templates</button>
@@ -250,13 +281,17 @@ body.view .mine{display:inline-flex}
   <label id="rhL" hidden><span id="rhLab">Their Venmo username</span><input id="rh" maxlength="40" autocomplete="off"></label>
   <div id="gcBox" hidden style="display:grid;gap:10px">
    <h3>1 · Buy an e-gift card</h3>
-   <div class="gcs"><a href="https://www.giftcards.com" target="_blank" rel="noopener">GiftCards.com<small>Visa & 300+ brands</small></a><a href="https://www.amazon.com/gift-cards" target="_blank" rel="noopener">Amazon<small>e-gift cards</small></a><a href="https://www.target.com/c/gift-cards/-/N-5xsxu" target="_blank" rel="noopener">Target<small>e-gift cards</small></a><a href="https://www.starbucks.com/gift" target="_blank" rel="noopener">Starbucks<small>e-gift cards</small></a><a href="https://www.apple.com/shop/gift-cards" target="_blank" rel="noopener">Apple<small>App Store & more</small></a><a href="https://www.visa.com/gift-cards" target="_blank" rel="noopener">Visa<small>prepaid cards</small></a></div>
-   <p class="note">Choose “send by email” and send it to yourself. The email has a link to claim or view the card.</p>
-   <h3>2 · Paste the gift card link</h3>
+   <div class="gcs" id="gcStores"><a href="https://www.giftcards.com" target="_blank" rel="noopener" data-s="Gift Card">GiftCards.com<small>Visa & 300+ brands</small></a><a href="https://www.amazon.com/gift-cards" target="_blank" rel="noopener" data-s="Amazon">Amazon<small>e-gift cards</small></a><a href="https://www.target.com/c/gift-cards/-/N-5xsxu" target="_blank" rel="noopener" data-s="Target">Target<small>e-gift cards</small></a><a href="https://www.starbucks.com/gift" target="_blank" rel="noopener" data-s="Starbucks">Starbucks<small>e-gift cards</small></a><a href="https://www.apple.com/shop/gift-cards" target="_blank" rel="noopener" data-s="Apple">Apple<small>App Store & more</small></a><a href="https://www.visa.com/gift-cards" target="_blank" rel="noopener" data-s="Visa">Visa<small>prepaid cards</small></a></div>
+   <p class="note">Choose “send by email” and send it to yourself. The email has the claim link or the code.</p>
+   <h3>2 · Add the link or the code</h3>
    <label id="linkL">Gift card link<input id="glink" maxlength="300" placeholder="https://…"></label>
-   <p class="note">They’ll get a big “Open your gift card” button inside your card.</p>
+   <div class="row"><label>Redeem code<input id="gcode" maxlength="80" autocomplete="off" placeholder="XXXX-XXXX-XXXX"></label><label>PIN (if any)<input id="gpin" maxlength="30" autocomplete="off"></label></div>
+   <h3>3 · Decorate it</h3>
+   <p class="note">The gift card sits inside your card. Drag it anywhere, change its look and put stickers on it. They tap it, then flip it over to get the code and link.</p>
+   <div class="actions"><button class="btn sm soft" type="button" id="gcDesign">Change its look</button><button class="btn sm soft" type="button" id="gcStk">Add stickers</button></div>
   </div>
-  <a class="btn pay" id="payBtn" href="#" target="_blank" rel="noopener">Pay</a>
+  
+<a class="btn pay" id="payBtn" href="#" target="_blank" rel="noopener">Pay</a>
   <p class="note" id="payNote"></p>
   <label class="sw" id="paidL">I sent the money <input type="checkbox" id="paid"></label>
   <p class="note" id="moneyNote">The money goes straight from your app to theirs. The card shows them it's there and makes the cash fly out.</p>
@@ -1103,13 +1138,14 @@ function drawItem(g,it){
  else if(it.k==='tape'){tape(g,0,0,it.w||150,0,it.c||'#f3b8c0');b=[(it.w||150)/2,22]}
  else if(it.k==='box'){const w=it.w||400,h=it.h||160,rd=it.rad??14;if(it.sd)cut(g);g.fillStyle=it.c||'#fffdf8';rr(g,-w/2,-h/2,w,h,rd);g.fill();flat(g);if(it.bc){g.strokeStyle=it.bc;g.lineWidth=3;g.setLineDash([12,9]);rr(g,-w/2+14,-h/2+14,w-28,h-28,Math.max(0,rd-4));g.stroke();g.setLineDash([])}b=[w/2,Math.max(h/2,8)]}
  else if(it.k==='sh')b=drawShape(g,it);
+ else if(it.k==='gc')b=drawGC(g,it);
  g.restore();meas.set(it,b);return b;
 }
 function handles(it){const m=meas.get(it)||[40,40],a=(it.r||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),tr=(lx,ly)=>[it.x+lx*c-ly*s,it.y+lx*s+ly*c];return{rs:tr(m[0]+12,m[1]+12),ro:tr(0,-m[1]-60)}}
 function drawSel(g,it){const m=meas.get(it);if(!m)return;g.save();g.translate(it.x,it.y);g.rotate((it.r||0)*Math.PI/180);g.globalAlpha=1;g.strokeStyle='#0071e3';g.lineWidth=3;g.setLineDash([10,7]);g.strokeRect(-m[0]-12,-m[1]-12,m[0]*2+24,m[1]*2+24);g.setLineDash([]);g.beginPath();g.moveTo(0,-m[1]-12);g.lineTo(0,-m[1]-60);g.stroke();g.restore();
  const h=handles(it);for(const[x,y]of[h.rs,h.ro]){g.beginPath();g.arc(x,y,17,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=4;g.strokeStyle='#0071e3';g.stroke()}}
 const fOf=it=>card.p.findIndex(p=>p.L.includes(it));
-function label(it){if(it.k==='t')return'“'+tstr(it).replace(/\s+/g,' ').slice(0,28)+'”';if(it.k==='s')return'Sticker · '+it.id.split(':')[1].replace(/-/g,' ');if(it.k==='ph')return it.src?'Photo':'Empty photo spot';if(it.k==='a')return'Cut-out · '+(ARTN[it.art]||it.art);if(it.k==='tape')return'Washi tape';if(it.k==='box')return'Label';if(it.k==='sh')return SHN[it.shp]||'Shape';return'Item'}
+function label(it){if(it.k==='t')return'“'+tstr(it).replace(/\s+/g,' ').slice(0,28)+'”';if(it.k==='s')return'Sticker · '+it.id.split(':')[1].replace(/-/g,' ');if(it.k==='ph')return it.src?'Photo':'Empty photo spot';if(it.k==='a')return'Cut-out · '+(ARTN[it.art]||it.art);if(it.k==='tape')return'Washi tape';if(it.k==='box')return'Label';if(it.k==='gc')return'Gift card';if(it.k==='sh')return SHN[it.shp]||'Shape';return'Item'}
 
 /* ================= 3D ================= */
 const stage=$('stage');
@@ -1166,7 +1202,7 @@ function loop(t){
  fxTick(t,e);
  bills.forEach(b=>{const u=b.userData;if(u.d>0){u.d--;return}b.visible=true;b.position.add(u.v);u.v.y-=.0035;u.v.multiplyScalar(.993);b.rotation.x+=u.s.x;b.rotation.y+=u.s.y;b.rotation.z+=u.s.z;if(b.position.y<-5)b.visible=false});
  wrapTick();popTick(post?0:e);
- const rp=post?backT:e;if(viewMode&&rp>.9&&!revealed){revealed=true;spawnBills();showGift()}
+ const rp=post?backT:e;if(viewMode&&rp>.9&&!revealed){revealed=true;showGift()}
  renderer.render(scene,camera);
 }
 function setRay(ev){const r=renderer.domElement.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera)}
@@ -1198,9 +1234,9 @@ function bindPointer(){
   else if(mode==='resize'&&h.f===dragInfo.f){applyScale(sel,dragInfo.p,Math.hypot(h.x-dragInfo.c[0],h.y-dragInfo.c[1])/dragInfo.d0);composeQ.add(h.f)}
   else if(mode==='rotate'&&h.f===dragInfo.f){let r=Math.atan2(h.y-sel.y,h.x-sel.x)*180/Math.PI+90;r=((r+540)%360)-180;if(Math.abs(r)<4)r=0;sel.r=Math.round(r);composeQ.add(h.f)}
  });
- const up=()=>{if(!mode)return;const m=mode;mode=null;stage.style.cursor='';camFreeze=false;pendingSnap=null;
+ const up=(ev)=>{if(!mode)return;const m=mode;mode=null;stage.style.cursor='';camFreeze=false;pendingSnap=null;
   if(m==='wrap'){wrapUp();return}
-  if(viewMode){if(moved<8&&(!wst||wst==='done'))toggle();return}
+  if(viewMode){if(moved<8&&(!wst||wst==='done')){if(ev&&tapGC(ev))return;toggle()}return}
   if(m==='item'||m==='resize'||m==='rotate'){if(moved>=3){save();refresh()}else if(m==='item'){if(sel&&sel.k==='ph'&&!sel.src)pendingPick=sel;else if(!small())showPop('edit',true)}updateHist();return}
   if(moved<8){if(dragInfo&&dragInfo.bg!=null){select({bg:dragInfo.bg});if(!small())showPop('edit',true)}else select(null)}};
  el0.addEventListener('pointerup',up);el0.addEventListener('pointercancel',up);
@@ -1209,9 +1245,9 @@ function bindPointer(){
 }
 function updRail(){const p=isPost();$('flipL').textContent=p?'Flip':(openTarget?'Close':'Open');$('turn').hidden=p}
 function toggle(){
- if(isPost()){backView=backView?0:1;if(!backView){revealed=false;$('giftcard').classList.remove('on')}else if(!viewMode)spawnBills();if(viewMode)$('vSub').textContent=backView?'Tap to flip it back':'Tap the postcard to flip it over';return}
+ if(isPost()){backView=backView?0:1;if(!backView){revealed=false;$('giftcard').classList.remove('on')};if(viewMode)$('vSub').textContent=backView?'Tap to flip it back':'Tap the postcard to flip it over';return}
  openTarget=openTarget?0:1;if(openTarget)backView=0;updRail();$('turn').setAttribute('aria-pressed',!!backView);
- if(!openTarget){revealed=false;$('giftcard').classList.remove('on')}else if(!viewMode)spawnBills();
+ if(!openTarget){revealed=false;$('giftcard').classList.remove('on')};
  if(viewMode)$('vSub').textContent=openTarget?'Tap again to close':(card.fr?'From '+card.fr+' · ':'')+'tap the card to open it'}
 function focusFace(f){if(isPost()){backView=f===3?1:0;return}if((f===1||f===2)&&!openTarget)toggle();if((f===0||f===3)&&openTarget)toggle();backView=f===3?1:0;$('turn').setAttribute('aria-pressed',!!backView)}
 const visibleFace=()=>isPost()?(backView?3:0):(openTarget?2:(backView?3:0));
@@ -1291,7 +1327,7 @@ function renderEdit(){
    cChips('Border',[['none','None'],['stitch','Stitched'],['solid','Solid'],['double','Double']],()=>bg().bd||'none',v=>bg().bd=v),
    cColor('Border color',()=>bg().bc,v=>bg().bc=v),
    cBtns([['Use on every page',()=>{touch(true);const j=JSON.stringify(bg());faceList().forEach(i=>card.p[i].bg=JSON.parse(j));scheduleAll();save();toast('Background copied to every page')}]]));return}
- const names={t:'Text',s:'Sticker',ph:'Photo',a:'Cut-out',tape:'Washi tape',box:'Label',sh:SHN[it.shp]||'Shape'};$('editTitle').textContent=names[it.k]||'Edit';
+ const names={gc:'Gift card',t:'Text',s:'Sticker',ph:'Photo',a:'Cut-out',tape:'Washi tape',box:'Label',sh:SHN[it.shp]||'Shape'};$('editTitle').textContent=names[it.k]||'Edit';
  if(it.k==='t'){
   const ta=el('textarea');ta.id='tEdit';ta.value=it.tx||'';ta.maxLength=400;ta.oninput=()=>{touch();it.tx=ta.value;dirty()};const lw=el('label',null,'Words');lw.append(ta);
   b.append(lw,el('p','note','Type {to} or {from} to drop in the names.'),el('h3',null,'Font'),cFonts(()=>it.fn||'sniglet',v=>it.fn=v),
@@ -1306,6 +1342,14 @@ function renderEdit(){
    cToggle('Shadow',()=>it.sh,v=>it.sh=v?['#00000055',8,4,6]:null,box=>box.append(cColor('Color',()=>it.sh&&it.sh[0],v=>it.sh&&(it.sh[0]=v)),cRange('Blur',0,40,1,()=>it.sh?it.sh[1]:8,v=>it.sh&&(it.sh[1]=v)),cRange('Move X',-40,40,1,()=>it.sh?it.sh[2]:4,v=>it.sh&&(it.sh[2]=v)),cRange('Move Y',-40,40,1,()=>it.sh?it.sh[3]:6,v=>it.sh&&(it.sh[3]=v)))),
    cToggle('Glow',()=>it.gw,v=>it.gw=v?['#f6c453',24]:null,box=>box.append(cColor('Color',()=>it.gw&&it.gw[0],v=>it.gw&&(it.gw[0]=v)),cRange('Strength',4,80,1,()=>it.gw?it.gw[1]:24,v=>it.gw&&(it.gw[1]=v)))),
    cToggle('Highlight',()=>it.hl,v=>it.hl=v?['#fff1b8',14]:null,box=>box.append(cColor('Color',()=>it.hl&&it.hl[0],v=>it.hl&&(it.hl[0]=v)),cRange('Padding',2,40,1,()=>it.hl?it.hl[1]:14,v=>it.hl&&(it.hl[1]=v)))));
+ }else if(it.k==='gc'){
+  b.append(el('p','note','Decorate it like a real gift card. Stickers you put on top of it go with it when they open it.'),
+   cChips('Design',GCST.map(s=>[s[0],s[1]]),()=>it.st||'classic',v=>{const s=GCST.find(x=>x[0]===v);it.st=v;it.c=s[2];it.c2=s[3];it.pt=s[4];it.ink=s[5]},()=>renderEdit()),
+   cInput('Name on the card',()=>it.tl??'Gift Card',v=>it.tl=v,24),
+   cColor('Color',()=>it.c||'#1d1d1f',v=>it.c=v),cColor('Second color',()=>it.c2||'#48484a',v=>it.c2=v),cColor('Words',()=>it.ink||'#ffffff',v=>it.ink=v),
+   cChips('Pattern',[['none','None'],['shine','Shine'],['dots','Dots'],['stripes','Stripes'],['confetti','Confetti'],['hearts','Hearts'],['stars','Stars'],['snow','Snow'],['waves','Waves']],()=>it.pt||'none',v=>it.pt=v),
+   cToggle('Ribbon & bow',()=>it.bow,v=>it.bow=v?1:0),cRange('Size',200,900,5,()=>it.sz||460,v=>it.sz=v),
+   cBtns([['Add stickers',()=>showPop('stk',true)],['Code & link',()=>showPop('gift',true)]]));
  }else if(it.k==='s'){
   b.append(cBtns([['Swap sticker',()=>{swapMode=true;showPop('stk',true)}]]),cRange('Size',30,900,5,()=>it.sz||200,v=>it.sz=v),
    cToggle('White sticker border',()=>it.die,v=>it.die=v?1:0),cToggle('Drop shadow',()=>it.sd,v=>it.sd=v?1:0),cToggle('Flip',()=>it.fl,v=>it.fl=v?1:0));
@@ -1357,9 +1401,9 @@ function refreshThumbs(){
 }
 const ALLMSG=new Set([...Object.values(DEFMSG),...TPL.map(t=>t.msg)]);
 function msgItem(c){for(const f of[2,3]){const m=c.p[f]&&c.p[f].L.find(x=>x.m);if(m)return m}return null}
-function applyTpl(i){touch(true);const t=TPL[i],old=msgItem(card),keep=old&&!ALLMSG.has(old.tx)?old.tx:null;
+function applyTpl(i){touch(true);const og0=findGC(),og=og0&&{...og0.it};const t=TPL[i],old=msgItem(card),keep=old&&!ALLMSG.has(old.tx)?old.tx:null;
  card.fmt=t.fmt;card.ar=t.ar;if(!card.nm&&t.to){card.to=t.to;card.fr=t.fr||'Sam'}card.p=t.make();if(keep){const nm=msgItem(card);if(nm)nm.tx=keep}
- select(null);openTarget=0;open=0;backView=0;buildMeshes();save();if(small())showPop(null);toast(t.n+' — tap anything to change it')}
+ select(null);openTarget=0;open=0;backView=0;buildMeshes();syncGC();if(og){const r=findGC();if(r){for(const k of['st','c','c2','pt','ink','tl','bow'])r.it[k]=og[k];scheduleAll()}}save();if(small())showPop(null);toast(t.n+' — tap anything to change it')}
 
 /* --- add items --- */
 function addItem(o){const f=visibleFace(),A=card.p[f].L;if(card.p.reduce((n,p)=>n+p.L.length,0)>=140){toast('That’s 140 things — the most one card can hold');return null}
@@ -1438,14 +1482,14 @@ function payURL(g){const a=+g.amt,h=String(g.rh||'').trim().replace(/^[@$]/,'');
  if(g.via==='cashapp')return`https://cash.app/$${encodeURIComponent(h)}/${a}`;
  if(g.via==='paypal')return`https://paypal.me/${encodeURIComponent(h)}/${a}USD`;return null}
 function readGift(){const amt=Math.max(0,Math.min(10000,Math.round((+$('amt').value||0)*100)/100));const via=$('via').value;
- card.g=(amt>0||$('glink').value.trim())?{amt,via,rh:$('rh').value.trim(),link:$('glink').value.trim(),paid:$('paid').checked?1:0}:null;paintAll();save();updPay()}
+ const link=$('glink').value.trim(),code=$('gcode').value.trim(),pin=$('gpin').value.trim();card.g=(amt>0||link||code)?{amt,via:'link',rh:'',link,code,pin,paid:1}:null;syncGC();paintAll();save();updPay()}
 function updPay(){const via=$('via').value,g=card.g||{amt:0,via,rh:''},url=payURL(g),b=$('payBtn');
  $('rhLab').textContent=VIA[via][1];$('rhL').hidden=via==='link';$('gcBox').hidden=via!=='link';$('paidL').hidden=via==='link';$('moneyNote').hidden=via==='link';
  b.className='btn pay '+via;b.hidden=!['venmo','cashapp','paypal'].includes(via);
  const who=String(g.rh||'').replace(/^[@$]/,'');b.textContent=url?`Pay $${g.amt} to ${via==='cashapp'?'$':'@'}${who} on ${VIA[via][0]}`:`Pay on ${VIA[via][0]}`;b.href=url||'#';b.setAttribute('aria-disabled',!url);b.style.opacity=url?1:.5;
  $('payNote').textContent=via==='zelle'?'Zelle has no web link. Open your bank app and send the money to them, then flip the switch below.':via==='link'?'Buy a digital gift card anywhere and paste its link. They get a button to claim it.':url?'Opens '+VIA[via][0]+' with the amount filled in. You confirm the payment there.':'Add the amount and their username first.'}
-function fillGift(){const g=card.g;$('amt').value=g?g.amt:'';$('via').value='link';$('rh').value=g?g.rh||'':'';$('glink').value=g?g.link||'':'';$('paid').checked=!!(g&&g.paid);updPay()}
-['amt','via','rh','glink','paid'].forEach(id=>$(id).addEventListener(id==='paid'||id==='via'?'change':'input',()=>{touch();readGift()}));
+function fillGift(){const g=card.g;$('amt').value=g?g.amt:'';$('via').value='link';$('rh').value=g?g.rh||'':'';$('glink').value=g?g.link||'':'';$('gcode').value=g?g.code||'':'';$('gpin').value=g?g.pin||'':'';$('paid').checked=!!(g&&g.paid);updPay()}
+['amt','via','rh','glink','gcode','gpin','paid'].forEach(id=>$(id).addEventListener(id==='paid'||id==='via'?'change':'input',()=>{touch();readGift()}));
 $('payBtn').addEventListener('click',ev=>{if($('payBtn').getAttribute('aria-disabled')==='true'){ev.preventDefault();toast('Add the amount and their username first')}else setTimeout(()=>toast('After you pay, flip “I sent the money”'),600)});
 
 /* --- send --- */
@@ -1453,7 +1497,7 @@ function fillSend(){const g=card.g,u=$('unpaid');u.hidden=!(g&&g.amt>0&&g.via!==
 function pack(c){let pending=0;const o=JSON.parse(JSON.stringify(c,(k,v)=>{if(k==='src'&&typeof v==='string'&&v.startsWith('blob:')){pending++;return undefined}return v===null||v===''||v===undefined?undefined:typeof v==='number'?Math.round(v*100)/100:v}));return[o,pending]}
 async function makeLink(){select(null);if(card.g&&card.g.via==='link'&&card.g.link&&!/^https:\/\//i.test(card.g.link)){toast('The gift card link has to start with https://');return null}
  const[o,pending]=pack(card);if(pending)toast('A photo is still uploading — wait a moment and try again');const code=await encode(o);return'card-'+code}
-$('make').onclick=async()=>{const h=await makeLink();if(!h)return;const url=BASE+'#'+h;$('url').value=url;$('preview').href='#'+h;const long=url.length>20000;$('outNote').className='note'+(long?' warn':'');$('outNote').textContent=long?'This link is very long because a photo is stored inside it. It may not work in every app.':'Paste it in a text or email. The card lives inside the link.';$('out').classList.add('on')};
+$('make').onclick=async()=>{const h=await makeLink();if(!h)return;if(!STAT.sent.has(h)){STAT.sent.add(h);track('sent')}const url=BASE+'#'+h;$('url').value=url;$('preview').href='#'+h;const long=url.length>20000;$('outNote').className='note'+(long?' warn':'');$('outNote').textContent=long?'This link is very long because a photo is stored inside it. It may not work in every app.':'Paste it in a text or email. The card lives inside the link.';$('out').classList.add('on')};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);$('copy').textContent='Copied!'}catch(e){$('url').select();$('copy').textContent='Select & copy'}setTimeout(()=>$('copy').textContent='Copy link',1800)};
 
 /* --- wrap settings --- */
@@ -1599,15 +1643,106 @@ $('fxPop').onclick=()=>fxBurst();
 
 /* ================= gift panel (receiver) ================= */
 function showGift(){
- const gc=$('giftcard'),g=card.g;gc.textContent='';if(!g||!(g.amt>0||g.link))return;
+ const gc=$('giftcard'),g=card.g;gc.textContent='';if(!g||!(g.amt>0||g.link||g.code))return;
+ if(findGC()){$('vSub').textContent='There’s a gift card inside — tap it!';return}
  const add=(tag,txt,cls)=>{const e=el(tag,cls,txt);gc.append(e);return e},fr=card.fr||'Someone',app=VIA[g.via]?VIA[g.via][0]:'';
  add('p',fr+' sent you a gift card!');if(g.amt>0)add('div','$'+Number(g.amt).toLocaleString(),'amt');
  const who=String(g.rh||'').replace(/^[@$]/,'');
- if(g.via==='link'){if(/^https:\/\//i.test(g.link||'')){const a=add('a','Open your gift card','btn');a.href=g.link;a.target='_blank';a.rel='noopener'}}
+ if(g.via==='link'){if(/^https:\/\//i.test(g.link||'')){const a=add('a','Open your gift card','btn');a.href=g.link;a.target='_blank';a.rel='noopener'}if(g.code)add('p','Code: '+g.code+(g.pin?' · PIN '+g.pin:''))}
  else if(g.via==='zelle')add('p',g.paid?'Sent with Zelle — check your bank app.':fr+' is sending it with Zelle. Keep an eye on your bank app.');
  else add('p',g.paid?`Sent to ${g.via==='cashapp'?'$':'@'}${who} on ${app}. It’s already in your account.`:`${fr} is sending it to ${g.via==='cashapp'?'$':'@'}${who} on ${app}.`);
  const x=add('button','Close','btn ghost');x.type='button';x.onclick=()=>gc.classList.remove('on');gc.classList.add('on');
 }
+
+/* ================= gift card inside the card ================= */
+const GCST=[['classic','Midnight','#1d1d1f','#48484a','shine','#ffffff'],['gold','Gold','#b8862b','#f1d27a','shine','#2e2006'],['rose','Rose','#f6a5c0','#e25f8a','hearts','#ffffff'],['holly','Holiday','#1f6b45','#b3262e','snow','#ffffff'],['party','Party','#7b5cff','#ff6bb5','confetti','#ffffff'],['ocean','Ocean','#0a84ff','#5ac8fa','waves','#ffffff'],['mint','Mint','#c9f2dc','#56c596','dots','#0d3b2a'],['sunny','Sunny','#ffd60a','#ff9f0a','stars','#3a2400'],['kraft','Kraft','#fbf7ef','#e9dcc4','stripes','#3b2f22']];
+const GCSTORES=['Gift Card','Amazon','Target','Starbucks','Apple','Visa'];let gcStore='Gift Card';
+function gcRand(n){let s=n*9301+49297;return()=>(s=(s*9301+49297)%233280)/233280}
+function gcHeart(g,x,y,s){g.beginPath();g.moveTo(x,y+s*.3);g.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);g.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);g.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);g.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);g.fill()}
+function gcStar(g,x,y,r){g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fill()}
+function drawGC(g,it){
+ const w=it.sz||460,h=w/1.586,r=w*.055,x0=-w/2,y0=-h/2,c=it.c||'#1d1d1f',c2=it.c2||'#48484a',ink=it.ink||'#ffffff',pt=it.pt||'shine',R=gcRand(7);
+ g.save();g.shadowColor='#0000004d';g.shadowBlur=w*.05;g.shadowOffsetY=w*.02;g.fillStyle=c;rr(g,x0,y0,w,h,r);g.fill();g.restore();
+ g.save();rr(g,x0,y0,w,h,r);g.clip();const gr=g.createLinearGradient(x0,y0,x0+w,y0+h);gr.addColorStop(0,c);gr.addColorStop(1,c2);g.fillStyle=gr;g.fillRect(x0,y0,w,h);
+ g.globalAlpha=.22;g.fillStyle=ink;g.strokeStyle=ink;
+ if(pt==='dots'){for(let y=y0+w*.04;y<y0+h;y+=w*.07)for(let x=x0+w*.04+((Math.round((y-y0)/(w*.07))%2)*w*.035);x<x0+w;x+=w*.07){g.beginPath();g.arc(x,y,w*.012,0,7);g.fill()}}
+ else if(pt==='stripes'){g.lineWidth=w*.025;for(let x=x0-h;x<x0+w;x+=w*.08){g.beginPath();g.moveTo(x,y0+h);g.lineTo(x+h,y0);g.stroke()}}
+ else if(pt==='confetti'){g.globalAlpha=.55;const cs=['#ffd60a','#ffffff','#5ac8fa','#ff6b6b','#7CFC9A'];for(let i=0;i<46;i++){g.save();g.translate(x0+R()*w,y0+R()*h);g.rotate(R()*6);g.fillStyle=cs[i%5];g.fillRect(-w*.012,-w*.005,w*.024,w*.01);g.restore()}}
+ else if(pt==='hearts'){for(let i=0;i<20;i++)gcHeart(g,x0+R()*w,y0+R()*h-w*.02,w*(.03+R()*.04))}
+ else if(pt==='stars'){for(let i=0;i<22;i++)gcStar(g,x0+R()*w,y0+R()*h,w*(.012+R()*.022))}
+ else if(pt==='snow'){g.globalAlpha=.4;for(let i=0;i<60;i++){g.beginPath();g.arc(x0+R()*w,y0+R()*h,w*(.004+R()*.01),0,7);g.fill()}}
+ else if(pt==='waves'){g.lineWidth=w*.008;for(let y=y0+w*.05;y<y0+h+w*.05;y+=w*.06){g.beginPath();for(let x=x0;x<=x0+w;x+=w*.02)g.lineTo(x,y+Math.sin((x-x0)/w*12)*w*.015);g.stroke()}}
+ g.globalAlpha=1;
+ if(pt==='shine'||pt==='none'){const s=g.createLinearGradient(x0,y0,x0+w,y0+h);s.addColorStop(.25,'#ffffff00');s.addColorStop(.45,'#ffffff30');s.addColorStop(.55,'#ffffff00');g.fillStyle=s;g.fillRect(x0,y0,w,h)}
+ if(it.bow){g.fillStyle='#d8434b';g.fillRect(x0+w*.24,y0,w*.07,h);g.fillRect(x0,y0+h*.3,w,w*.07*.9)}
+ g.restore();
+ if(it.bow){const bx=x0+w*.275,by=y0+h*.3+w*.03;g.fillStyle='#b3262e';for(const d of[-1,1]){g.beginPath();g.ellipse(bx+d*w*.06,by-w*.03,w*.065,w*.035,d*.5,0,7);g.fill()}g.fillStyle='#d8434b';g.beginPath();g.arc(bx,by,w*.025,0,7);g.fill()}
+ // chip
+ const ch=g.createLinearGradient(0,0,w*.1,0);ch.addColorStop(0,'#e9c96b');ch.addColorStop(1,'#b8913a');g.fillStyle=ch;rr(g,x0+w*.07,y0+h*.4,w*.11,w*.08,w*.015);g.fill();
+ g.fillStyle=ink;g.textBaseline='alphabetic';g.textAlign='left';
+ const tl=String(it.tl??'Gift Card');let fs=w*.085;g.font='700 '+fs+'px Inter,system-ui,sans-serif';while(g.measureText(tl).width>w*.82&&fs>10){fs-=2;g.font='700 '+fs+'px Inter,system-ui,sans-serif'}
+ g.fillText(tl,x0+w*.07,y0+h*.24);
+ g.font='600 '+w*.034+'px Inter,system-ui,sans-serif';if('letterSpacing' in g)g.letterSpacing=(w*.006)+'px';g.fillText('GIFT CARD',x0+w*.07,y0+h*.88);if('letterSpacing' in g)g.letterSpacing='0px';
+ const amt=card.g&&card.g.amt>0?'$'+Number(card.g.amt).toLocaleString():'';if(amt){g.textAlign='right';g.font='700 '+w*.12+'px Inter,system-ui,sans-serif';g.fillText(amt,x0+w*.93,y0+h*.9)}
+ if(viewMode){g.textAlign='right';g.font='600 '+w*.034+'px Inter,system-ui,sans-serif';const tt='TAP ME ✦';const tw=g.measureText(tt).width;g.fillStyle='#ffffffe6';rr(g,x0+w*.93-tw-w*.04,y0+h*.1,tw+w*.04,w*.06,w*.03);g.fill();g.fillStyle='#1d1d1f';g.fillText(tt,x0+w*.91,y0+h*.1+w*.042)}
+ g.textAlign='left';return[w/2,h/2]}
+function findGC(){for(const f of faceList()){const it=card.p[f]&&card.p[f].L.find(x=>x.k==='gc');if(it)return{it,f}}return null}
+function syncGC(){const got=findGC();
+ if(card.g&&!got){const f=isPost()?3:2,s=GCST[0],sz=Math.round(Math.min(440,W*.46));card.p[f].L.push({k:'gc',st:s[0],c:s[2],c2:s[3],pt:s[4],ink:s[5],tl:gcStore,bow:1,sz,x:Math.round(W/2),y:Math.round(H-sz/1.586/2-H*.04),r:-4});composeQ.add(f)}
+ else if(!card.g&&got){const A=card.p[got.f].L;A.splice(A.indexOf(got.it),1);if(sel===got.it)select(null);composeQ.add(got.f)}
+ else if(got)composeQ.add(got.f)}
+function gcEnsure(){if(!card.g){card.g={amt:Math.max(0,+$('amt').value||0),via:'link',rh:'',link:$('glink').value.trim(),code:$('gcode').value.trim(),pin:$('gpin').value.trim(),paid:1}}syncGC();const r=findGC();if(r)focusFace(r.f);scheduleAll();save();return r}
+$('gcDesign').onclick=()=>{const r=gcEnsure();if(r){select(r.it);showPop('edit',true)}};
+$('gcStk').onclick=()=>{const r=gcEnsure();if(r)showPop('stk',true)};
+$('gcStores').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;gcStore=a.dataset.s;const r=findGC();if(r&&GCSTORES.includes(r.it.tl)){r.it.tl=gcStore;composeQ.add(r.f);save()}});
+function tapGC(ev){if(!card.g)return false;const h=hit(ev);if(!h)return false;const it=itemAt(h);if(it&&it.k==='gc'){openGC(it,h.f);return true}return false}
+function openGC(it,f){const w=it.sz||460,h=w/1.586,s=Math.max(2,1000/w),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const g=c.getContext('2d');
+ g.scale(s,s);g.translate(w/2,h/2);rr(g,-w/2,-h/2,w,h,w*.055);g.clip();g.rotate(-(it.r||0)*Math.PI/180);g.translate(-it.x,-it.y);const A=card.p[f].L;
+ const vm=viewMode;viewMode=false;try{for(const x of A.slice(A.indexOf(it)))drawItem(g,x)}finally{viewMode=vm}
+ $('gcFront').src=c.toDataURL('image/png');
+ const b=$('gcBack'),gd=card.g||{},ink=it.ink||'#fff';b.textContent='';b.style.background=`linear-gradient(135deg,${it.c||'#1d1d1f'},${it.c2||'#48484a'})`;b.style.color=ink;
+ const mk=(t,cls,tx)=>{const e=document.createElement(t);if(cls)e.className=cls;if(tx!=null)e.textContent=tx;return e};
+ const bd=mk('div','bd');b.append(mk('div','mag'),bd);
+ bd.append(mk('div','lb',(it.tl||'Gift card')+(gd.amt>0?' · $'+Number(gd.amt).toLocaleString():'')));
+ const codeRow=(lab,v)=>{bd.append(mk('div','lb',lab));const r=mk('div','cd');const sp=mk('span',null,v),cp=mk('button',null,'Copy');cp.type='button';cp.onclick=e=>{e.stopPropagation();(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Copied')).catch(()=>toast('Press and hold the code to copy it'))};r.append(sp,cp);bd.append(r)};
+ if(gd.code)codeRow('Redeem code',gd.code);if(gd.pin)codeRow('PIN',gd.pin);
+ if(/^https:\/\//i.test(gd.link||'')){const a=mk('a','go','Open your gift card');a.href=gd.link;a.target='_blank';a.rel='noopener';a.onclick=e=>e.stopPropagation();bd.append(a)}
+ if(!gd.code&&!gd.link)bd.append(mk('div','lb',(card.fr||'They')+' will send you the code soon.'));
+ bd.append(mk('div','ft','From '+(card.fr||'someone special')+' · this card’s link never expires — come back any time'));
+ $('gcFlip').classList.remove('back');$('gcNote').textContent='Tap the gift card to flip it over';$('gcOv').hidden=false;sndPop&&sndPop()}
+{const fl=()=>{const on=$('gcFlip').classList.toggle('back');$('gcNote').textContent=on?'Here’s how to use it':'Tap the gift card to flip it over';try{sndRibbon()}catch(e){}};
+ $('gcFlip').onclick=fl;$('gcTurn').onclick=fl;$('gcClose').onclick=()=>{$('gcOv').hidden=true};
+ $('gcOv').addEventListener('click',e=>{if(e.target.id==='gcOv')$('gcOv').hidden=true});
+ $('gcLink').onclick=()=>{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied — save it anywhere')).catch(()=>toast('Bookmark this page to keep it'))}}
+
+/* ================= visit + card stats ================= */
+const STAT={db:null,ready:null,sent:new Set(),made:false};
+function statDay(t){const d=new Date(t||Date.now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function statDB(){if(!STAT.ready)STAT.ready=new Promise(r=>{try{if(!window.claude||!window.claude.use)return r(null);window.claude.use('db').then(d=>{STAT.db=d;r(d)}).catch(()=>r(null))}catch(e){r(null)}});return STAT.ready}
+async function track(t){try{const db=await statDB();if(!db)return;await db.collection('ev').doc(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).set({t,d:statDay(),at:Date.now()})}catch(e){}}
+setTimeout(()=>track('visit'),1500);
+{const ot=touch;touch=function(f){if(!viewMode&&!STAT.made){STAT.made=true;track('made')}return ot.apply(this,arguments)}}
+function statOpened(h){const k=h.slice(0,80);if(STAT.sent.has('o'+k))return;STAT.sent.add('o'+k);track('opened')}
+let statUnsub=null;
+async function showStats(){const ov=$('statsOv');ov.hidden=false;$('stMsg').textContent='Loading…';
+ const db=await statDB();if(!db){$('stMsg').textContent='Stats only work inside the published page while you’re signed in.';return}
+ const from=statDay(Date.now()-29*864e5);let timer=setTimeout(()=>{$('stMsg').textContent='Couldn’t load stats — try again in a minute.'},10000);
+ const draw=rows=>{clearTimeout(timer);renderStats(rows)};
+ try{if(statUnsub)statUnsub();const q=db.collection('ev').where('d','>=',from);
+  if(q.onSnapshot)statUnsub=q.onSnapshot(s=>draw((s.docs||s||[]).map(d=>d&&d.data?d.data():d)),e=>{clearTimeout(timer);$('stMsg').textContent='Only the owner can see these stats.'});
+  else draw(((await q.get()).docs||[]).map(d=>d.data?d.data():d))}catch(e){clearTimeout(timer);$('stMsg').textContent='Only the owner can see these stats.'}}
+function renderStats(rows){const days=[];for(let i=29;i>=0;i--)days.push(statDay(Date.now()-i*864e5));const K=['visit','made','sent','opened'],N={visit:'Visits',made:'Cards made',sent:'Cards sent',opened:'Cards opened'};
+ const cnt={};K.forEach(k=>{cnt[k]={};days.forEach(d=>cnt[k][d]=0)});rows.forEach(r=>{if(r&&cnt[r.t]&&r.d in cnt[r.t])cnt[r.t][r.d]++});
+ const today=days[29],tot=k=>days.reduce((s,d)=>s+cnt[k][d],0);$('stMsg').textContent=rows.length?'Last 30 days · updates live':'No visits recorded yet. They’ll show up here as people use the site.';
+ const tiles=$('stTiles');tiles.textContent='';K.forEach(k=>{const t=el('div','sttile');t.append(el('div','stk',N[k]),el('div','stv',String(cnt[k][today])),el('div','sts',tot(k).toLocaleString()+' in 30 days'));tiles.append(t)});
+ const C=['#0071e3','#ff9f0a','#34c759','#af52de'],w=760,h=260,pl=36,pb=26,mx=Math.max(4,...K.flatMap(k=>days.map(d=>cnt[k][d]))),sx=i=>pl+i*(w-pl-8)/29,sy=v=>h-pb-v*(h-pb-10)/mx;
+ let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Daily activity, last 30 days">`;for(let j=0;j<=4;j++){const v=Math.round(mx*j/4),y=sy(v);s+=`<line x1="${pl}" x2="${w-8}" y1="${y}" y2="${y}" stroke="#e5e5ea"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#86868b">${v}</text>`}
+ [0,7,14,21,29].forEach(i=>{s+=`<text x="${sx(i)}" y="${h-6}" text-anchor="${i?i===29?'end':'middle':'start'}" font-size="11" fill="#86868b">${days[i].slice(5).replace('-','/')}</text>`});
+ K.forEach((k,ki)=>{s+=`<polyline fill="none" stroke="${C[ki]}" stroke-width="2.5" stroke-linejoin="round" points="${days.map((d,i)=>sx(i)+','+sy(cnt[k][d])).join(' ')}"/>`});s+='</svg>';$('stChart').innerHTML=s;
+ const lg=$('stLegend');lg.textContent='';K.forEach((k,ki)=>{const i=el('span','stlg',N[k]);i.style.setProperty('--c',C[ki]);lg.append(i)});
+ const tb=$('stTable');tb.textContent='';const hr=el('tr');['Day',...K.map(k=>N[k])].forEach(x=>hr.append(el('th',null,x)));tb.append(hr);
+ days.slice().reverse().forEach(d=>{const tr=el('tr');tr.append(el('td',null,d));K.forEach(k=>tr.append(el('td',null,String(cnt[k][d]))));tb.append(tr)})}
+$('stClose').onclick=()=>{$('statsOv').hidden=true;if(statUnsub){statUnsub();statUnsub=null}if(location.hash==='#stats')history.replaceState(null,'',location.pathname)};
 
 /* ================= pop-up scenes ================= */
 const PW=1000,PH=900;
@@ -1651,17 +1786,17 @@ function clean(c){
  if(!Array.isArray(c.p)){const d=newCard();d.to=String(c.to||'');d.fr=String(c.fr||'');d.s=c.s?1:0;d.fx=cleanFx(null,c.s);const ti=d.p[0].L.find(x=>x.k==='t'&&x.b);if(ti&&c.h)ti.tx=String(c.h);const m=msgItem(d);if(m&&c.m)m.tx=String(c.m);
   if(c.g&&c.g.amt>0)d.g={amt:+c.g.amt,via:c.g.via==='gift'?'link':c.g.via,rh:String(c.g.who||''),link:String(c.g.link||''),paid:1};return d}
  const out={pop:null,v:3,ar:Math.max(.45,Math.min(1.8,+c.ar||1.25)),fmt:FMT[c.fmt]||c.fmt==='art'?c.fmt:'fold',to:String(c.to||'').slice(0,30),fr:String(c.fr||'').slice(0,30),s:c.s?1:0,fx:cleanFx(c.fx,c.s),g:null,wr:null,p:[]};
- if(c.g&&+c.g.amt>0)out.g={amt:Math.min(10000,+c.g.amt),via:VIA[c.g.via]?c.g.via:'venmo',rh:String(c.g.rh||'').slice(0,40),link:String(c.g.link||'').slice(0,300),paid:c.g.paid?1:0};
+ if(c.g&&(+c.g.amt>0||c.g.link||c.g.code))out.g={amt:Math.min(10000,Math.max(0,+c.g.amt||0)),via:'link',rh:'',link:String(c.g.link||'').slice(0,300),code:String(c.g.code||'').slice(0,80),pin:String(c.g.pin||'').slice(0,30),paid:1};
  if(c.pop&&POPS[c.pop.id])out.pop={id:c.pop.id,tx:String(c.pop.tx??POPS[c.pop.id].tx).slice(0,40)};
  if(c.wr)out.wr={pt:WRAPS[c.wr.pt]?c.wr.pt:'cherry',rc:HEX.test(c.wr.rc||'')?c.wr.rc:'#d8434b',tag:String(c.wr.tag??'For {to}').slice(0,30)};
  let n=0;for(let f=0;f<4;f++){const p=c.p[f]||{},bg=p.bg||{};out.p.push({bg:{c:HEX.test(bg.c||'')?bg.c:'#ffffff',tex:bg.tex?1:0,pat:String(bg.pat||'none'),pc:HEX.test(bg.pc||'')?bg.pc:'#ffffff',bd:String(bg.bd||'none'),bc:HEX.test(bg.bc||'')?bg.bc:'#ffffff'},
-  L:(Array.isArray(p.L)?p.L:[]).filter(it=>it&&['t','s','a','tape','box','sh','ph'].includes(it.k)&&isFinite(it.x)&&isFinite(it.y)&&(it.k!=='s'||/^[a-z0-9]+:[a-z0-9-]+$/.test(it.id||''))&&n++<140).map(it=>{const o={...it};if(o.k==='t')o.tx=String(o.tx??'').slice(0,400);if(o.k==='ph'){o.src=typeof o.src==='string'&&o.src.length<400000&&SRC.test(o.src)?o.src:'';if(o.cap!=null)o.cap=String(o.cap).slice(0,30)}if(o.tx!=null&&o.k==='sh')o.tx=String(o.tx).slice(0,12);for(const k of['c','c2','bc'])if(o[k]!=null&&!HEX.test(o[k]))delete o[k];return o})})}
+  L:(Array.isArray(p.L)?p.L:[]).filter(it=>it&&['t','s','a','tape','box','sh','ph','gc'].includes(it.k)&&isFinite(it.x)&&isFinite(it.y)&&(it.k!=='s'||/^[a-z0-9]+:[a-z0-9-]+$/.test(it.id||''))&&n++<140).map(it=>{const o={...it};if(o.k==='t')o.tx=String(o.tx??'').slice(0,400);if(o.k==='ph'){o.src=typeof o.src==='string'&&o.src.length<400000&&SRC.test(o.src)?o.src:'';if(o.cap!=null)o.cap=String(o.cap).slice(0,30)}if(o.tx!=null&&o.k==='sh')o.tx=String(o.tx).slice(0,12);if(o.k==='gc'){o.tl=String(o.tl??'Gift Card').slice(0,24);if(o.ink!=null&&!HEX.test(o.ink))delete o.ink;o.pt=String(o.pt||'none')}for(const k of['c','c2','bc'])if(o[k]!=null&&!HEX.test(o[k]))delete o[k];return o})})}
  return out;
 }
 async function route(){
- const h=location.hash.slice(1);select(null);showPop(null);openTarget=0;open=0;backView=0;revealed=false;$('giftcard').classList.remove('on');bills.forEach(b=>root.remove(b));bills=[];clearWrap();
+ const h=location.hash.slice(1);if(h==='stats'){showStats();return}select(null);showPop(null);openTarget=0;open=0;backView=0;revealed=false;$('giftcard').classList.remove('on');bills.forEach(b=>root.remove(b));bills=[];clearWrap();
  if(h.startsWith('card-')){
-  viewMode=true;document.body.classList.add('view');
+  viewMode=true;statOpened(h);document.body.classList.add('view');
   try{card=clean(await decode(h.slice(5)))}catch(e){card=newCard();buildMeshes();$('vTitle').textContent='This card link looks broken';$('vSub').textContent='Ask the sender to copy it again';paintAll();return}
   buildMeshes();const what=isPost()?'postcard':'card';
   $('vTitle').textContent=card.wr?(card.to?'A gift for '+card.to:'A gift for you'):('A '+what+' for '+(card.to||'you'));
@@ -1670,7 +1805,7 @@ async function route(){
  }else{
   viewMode=false;document.body.classList.remove('view');
   let d=null;try{d=JSON.parse(localStorage.getItem('xmas-draft5'))}catch(e){}
-  card=d?clean(d):newCard();buildMeshes();fillNames();paintAll();
+  card=d?clean(d):newCard();buildMeshes();syncGC();fillNames();paintAll();
  }
 }
 window.addEventListener('hashchange',route);

@@ -6,9 +6,9 @@
 - Stickers (892, cut from the art), text, shapes, photos, pop-ups and gift wrap
 - Effects: snow, confetti, hearts, stars, sparkles, bubbles, petals, leaves and balloons, in colors you pick
 - Unwrapping sounds
-- Gift cards: buy an e-gift card from any store, paste its link, and the receiver gets an "Open your gift card" button
+- Gift cards: buy an e-gift card anywhere, add its link or redeem code, and decorate the gift card that sits inside the card. The receiver taps it and flips it over to get the code and link.
 - The receiver can save the card as a picture
 
-The whole card is stored in the link (`#card-…`), so there's no server or database. It's a static site: open `index.html`, or host it on GitHub Pages.
+The whole card is stored in the link (`#card-…`), so there's no server or database, and links never expire. It's a static site: open `index.html`, or host it on GitHub Pages.
 
 Art and photos come from Unsplash under the Unsplash License. Each card's back credits its artist.
